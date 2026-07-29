@@ -27,4 +27,4 @@ jobs:
         env:
           WIZ_CLIENT_ID: ${{ secrets.WIZ_CLIENT_ID }}
           WIZ_CLIENT_SECRET: ${{ secrets.WIZ_CLIENT_SECRET }}
-        run: ./wizcli scan dir $SCAN_PATH --by-policy-hits="AUDIT"
+        run: ./wizcli scan dir $SCAN_PATH --by-policy-hits="BLOCK"
