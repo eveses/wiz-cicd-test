@@ -4,12 +4,11 @@ on: [push]
 
 jobs:
   wiz-cli-iac-scan:
-    name: "Wiz-cli IaC Scan"
+    name: "Wiz-cli Scan"
     runs-on: ubuntu-latest
     
     env:
       SCAN_PATH: "." 
-      POLICY: "Default IaC policy" 
 
     defaults:
       run:
@@ -28,4 +27,4 @@ jobs:
         env:
           WIZ_CLIENT_ID: ${{ secrets.WIZ_CLIENT_ID }}
           WIZ_CLIENT_SECRET: ${{ secrets.WIZ_CLIENT_SECRET }}
-        run: ./wizcli scan dir $SCAN_PATH --by-policy-hits="DISABLED"
+        run: ./wizcli scan dir $SCAN_PATH --by-policy-hits="AUDIT"
