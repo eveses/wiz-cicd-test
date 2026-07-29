@@ -1,0 +1,35 @@
+name: Wiz CLI Scan Test
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  workflow_dispatch: # 수동 실행 지원
+
+jobs:
+  wiz-iac-and-dir-scan:
+    name: Wiz IaC & Directory Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Download & Install wizcli
+        run: |
+          curl -fL https://wizcli.wiz.io/wizcli -o wizcli
+          chmod +x wizcli
+          sudo mv wizcli /usr/local/bin/
+
+      - name: Authenticate Wiz CLI
+        env:
+          WIZ_CLIENT_ID: ${{ secrets.WIZ_CLIENT_ID }}
+          WIZ_CLIENT_SECRET: ${{ secrets.WIZ_CLIENT_SECRET }}
+        run: |
+          wizcli auth --id "$WIZ_CLIENT_ID" --secret "$WIZ_CLIENT_SECRET"
+
+      - name: Scan IaC & Directory
+        run: |
+          # 현재 디렉토리의 IaC 및 설정 오류 검사
+          wizcli iac scan --path .
